@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. CONFIGURACIÓN DEL ESCENARIO --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a; /* Fondo oscuro exterior */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* --- 2. LA TARJETA --- */
+        .card {
+            position: relative;
+            width: 350px;
+            height: 450px;
+            background-color: #ffb7c5; /* Rosa suave como en el video */
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- 3. EL PASTEL --- */
+        .cake-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin-top: 50px;
+        }
+
+        /* El plato (sombra base) */
+        .plate {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 10px;
+            background-color: rgba(0,0,0,0.1);
+            border-radius: 50%;
+        }
+
+        /* El bizcocho */
+        .cake-body {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100%); /* Empieza oculto abajo */
+            width: 150px;
+            height: 80px;
+            background-color: #6d4c41; /* Chocolate */
+            border-radius: 10px 10px 5px 5px;
+            animation: subir-pastel 1s ease-out forwards 0.5s; /* Animación de entrada */
+        }
+
+        /* El glaseado (Crema) */
+        .icing {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background-color: #fce4ec; /* Blanco rosado */
+            border-radius: 10px 10px 0 0;
+        }
+
+        /* Las gotas de crema */
+        .icing::before, .icing::after {
+            content: '';
+            position: absolute;
+            background-color: #fce4ec;
+            border-radius: 0 0 10px 10px;
+        }
+        .icing::before {
+            width: 20px; height: 15px; top: 30px; left: 20px;
+            box-shadow: 30px 5px 0 #fce4ec, 60px 0 0 #fce4ec;
+        }
+        .icing::after {
+            width: 15px; height: 20px; top: 30px; right: 25px;
+            box-shadow: -30px 8px 0 #fce4ec;
+        }
+
+        /* --- 4. LA VELA --- */
+        .candle {
+            position: absolute;
+            bottom: 90px; /* Encima del pastel */
+            left: 50%;
+            transform: translateX(-50%) scaleY(0); /* Empieza sin altura */
+            width: 12px;
+            height: 50px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff4081 5px, #ff4081 10px);
+            border-radius: 2px;
+            transform-origin: bottom;
+            animation: crecer-vela 0.5s ease-out forwards 1.5s;
+        }
+
+        /* La llama */
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            width: 12px;
+            height: 20px;
+            background: radial-gradient(ellipse at bottom, #ffeb3b, #ff9800);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            filter: blur(1px);
+            animation: prender-llama 0.3s ease-out forwards 2s, titilar 1.5s infinite 2.3s;
+        }
+
+        /* --- 5. EL TEXTO --- */
+        .mensaje {
+            margin-top: 30px;
+            font-size: 2.2rem;
+            color: #333;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: aparecer-texto 1s ease-out forwards 2.5s;
+        }
+
+        /* --- 6. CONFETI --- */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #fff;
+            animation: caer linear infinite;
+        }
+
+        /* --- ANIMACIONES (KEYFRAMES) --- */
+        @keyframes subir-pastel {
+            to { transform: translateX(-50%) translateY(0); }
+        }
+        @keyframes crecer-vela {
+            to { transform: translateX(-50%) scaleY(1); }
+        }
+        @keyframes prender-llama {
+            to { transform: translateX(-50%) scale(1); }
+        }
+        @keyframes titilar {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 1; }
+            50% { transform: translateX(-50%) scale(1.1) rotate(2deg); opacity: 0.8; }
+        }
+        @keyframes aparecer-texto {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes caer {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(500px) rotate(720deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="cake-container">
+            <div class="plate"></div>
+            <div class="cake-body">
+                <div class="icing"></div>
+            </div>
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+        </div>
+
+        <div class="mensaje">Happy Birthday<br>my Love!</div>
+    </div>
+
+    <script>
+        // --- GENERADOR DE CONFETI ---
+        const card = document.querySelector('.card');
+        const colors = ['#ff4081', '#3f51b5', '#ffeb3b', '#4caf50', '#ffffff'];
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            
+            // Posición aleatoria horizontal
+            confetti.style.left = Math.random() * 100 + '%';
+            
+            // Color aleatorio
+            const bgColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.backgroundColor = bgColor;
+
+            // Tamaño y velocidad aleatoria
+            const duration = Math.random() * 3 + 2; // entre 2 y 5 segundos
+            confetti.style.animationDuration = duration + 's';
+            
+            // Forma (algunos redondos, otros cuadrados)
+            if(Math.random() > 0.5) {
+                confetti.style.borderRadius = '50%';
+            }
+
+            card.appendChild(confetti);
+
+            // Eliminar después de caer para no saturar memoria
+            setTimeout(() => {
+                confetti.remove();
+            }, duration * 1000);
+        }
+
+        // Crear confeti constantemente
+        setInterval(createConfetti, 150);
+    </script>
+</body>
+</html>
